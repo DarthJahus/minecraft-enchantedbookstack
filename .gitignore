@@ -1,0 +1,7 @@
+.*/
+gradle/wrapper/*.jar
+build/
+run/
+gradlew
+gradlew.bat
+
