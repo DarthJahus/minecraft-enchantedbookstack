@@ -3,7 +3,10 @@
   "minVersion": "0.8",
   "package": "net.jahus.enchantedbookstack.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["AnvilMenuMixin"],
+  "mixins": [
+    "AnvilMenuMixin",
+    "ItemStackMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
