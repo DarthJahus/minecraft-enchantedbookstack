@@ -5,6 +5,10 @@ plugins {
 	id 'idea'
 }
 
+tasks.named('wrapper') {
+	gradleVersion = "9.2.1"
+}
+
 tasks.named('wrapper', Wrapper).configure {
 	distributionType = Wrapper.DistributionType.BIN
 }
