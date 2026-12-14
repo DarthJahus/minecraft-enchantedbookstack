@@ -1,8 +1,9 @@
 pluginManagement {
 	repositories {
-		gradlePluginPortal()
-		maven { name = 'MinecraftForge'; url = 'https://maven.minecraftforge.net/' }
+		maven { url = 'https://maven.minecraftforge.net/' }
 		mavenCentral()
+		gradlePluginPortal()
 	}
 }
-rootProject.name = 'enchantedbookstack'
+
+rootProject.name = 'enchanted-book-stack'

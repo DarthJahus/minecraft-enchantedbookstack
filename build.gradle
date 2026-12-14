@@ -1,6 +1,3 @@
-// Minimal Forge 26.3 setup (ForgeGradle 7)
-// Complex examples (Mixin, AT, JarJar) : https://github.com/MinecraftForge/MDKExamples
-
 plugins {
 	id 'java'
 	id 'idea'
@@ -12,43 +9,29 @@ tasks.named('wrapper') {
 	gradleVersion = "9.7.1"
 }
 
+tasks.named('wrapper', Wrapper).configure {
+	distributionType = Wrapper.DistributionType.BIN
+}
+
 version = mod_version
 group = mod_group_id
 
 base {
-	archivesName = mod_id
+	archivesName = archive_base_name
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
-
-java {
-	// withSourcesJar()
-}
-
-sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 minecraft {
 	runs {
 		configureEach {
 			workingDir = layout.projectDirectory.dir('run')
 			systemProperty 'eventbus.api.strictRuntimeChecks', 'true'
-			systemProperty 'forge.enabledGameTestNamespaces', mod_id
 			args "--mixin.config=${mod_id}.mixins.json"
 		}
-
 		register('client')
-
 		register('server') {
 			args '--nogui'
-		}
-
-		register('gameTestServer')
-
-		register('data') {
-			workingDir = layout.projectDirectory.dir('run-data')
-			args '--mod', mod_id, '--all',
-				 '--output', layout.projectDirectory.dir('src/generated/resources'),
-				 '--existing', layout.projectDirectory.dir('src/main/resources')
 		}
 	}
 }
@@ -67,22 +50,26 @@ dependencies {
 
 tasks.named('processResources', ProcessResources).configure {
 	var replaceProperties = [
-			minecraft_version		: minecraft_version,
-			minecraft_version_range	: minecraft_version_range,
-			forge_version			: forge_version,
-			forge_version_range		: forge_version_range,
-			loader_version_range	: loader_version_range,
-			mod_id					: mod_id,
-			mod_name				: mod_name,
-			mod_license				: mod_license,
-			mod_version				: mod_version,
-			mod_authors				: mod_authors,
-			mod_description			: mod_description
+			minecraft_version      : minecraft_version,
+			minecraft_version_range: minecraft_version_range,
+			forge_version          : forge_version,
+			forge_version_range    : forge_version_range,
+			loader_version_range   : loader_version_range,
+			mod_id                 : mod_id,
+			mod_name               : mod_name,
+			mod_license            : mod_license,
+			mod_version            : mod_version,
+			mod_authors            : mod_authors,
+			mod_description        : mod_description
 	]
 	inputs.properties replaceProperties
 	filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
 		expand replaceProperties
 	}
+}
+
+java {
+	// withSourcesJar()
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -94,13 +81,20 @@ tasks.named('jar', Jar).configure {
 	archiveClassifier.set('forge')
 	manifest {
 		attributes([
-				'Specification-Title'   : mod_id,
-				'Specification-Vendor'  : mod_authors,
-				'Specification-Version' : '1',
-				'Implementation-Title'  : project.name,
-				'Implementation-Version': mod_version,
-				'Implementation-Vendor' : mod_authors,
-				'MixinConfigs'          : "${mod_id}.mixins.json"
+				'Specification-Title'     : mod_id,
+				'Specification-Vendor'    : mod_authors,
+				'Specification-Version'   : '1',
+				'Implementation-Title'    : project.name,
+				'Implementation-Version'  : project.jar.archiveVersion,
+				'Implementation-Vendor'   : mod_authors,
+				'MixinConfigs'            : "${mod_id}.mixins.json"
 		])
+	}
+}
+
+idea {
+	module {
+		downloadSources = true
+		downloadJavadoc = true
 	}
 }
