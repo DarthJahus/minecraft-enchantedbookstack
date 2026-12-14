@@ -1,7 +1,7 @@
 .*/
-gradle/wrapper/*.jar
+.*
 build/
-run/
+gradle/wrapper/*.jar
 gradlew
 gradlew.bat
-
+run/
