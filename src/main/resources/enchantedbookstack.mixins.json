@@ -5,7 +5,8 @@
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"AnvilMenuMixin",
-		"ItemStackMixin"
+		"ItemStackMixin",
+		"BundleContentsMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
