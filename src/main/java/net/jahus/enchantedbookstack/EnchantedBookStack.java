@@ -10,7 +10,7 @@ import org.slf4j.Logger;
 
 @Mod(EnchantedBookStack.MOD_ID)
 public class EnchantedBookStack {
-	static int ENCHANTED_BOOK_MAX_STACK_SIZE = 16;
+	public static int ENCHANTED_BOOK_MAX_STACK_SIZE = 16;
 
 	public static final String MOD_ID = "enchantedbookstack";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
