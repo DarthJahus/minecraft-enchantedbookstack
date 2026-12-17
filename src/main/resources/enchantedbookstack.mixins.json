@@ -4,7 +4,8 @@
 	"package": "net.jahus.enchantedbookstack.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"AnvilMenuMixin"
+		"AnvilMenuMixin",
+		"ItemStackTemplateMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

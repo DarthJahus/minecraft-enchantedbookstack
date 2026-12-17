@@ -11,7 +11,7 @@ import org.slf4j.Logger;
 
 public class EnchantedBookStack implements ModInitializer {
 
-	static int ENCHANTED_BOOK_MAX_STACK_SIZE = 16;
+	public static int ENCHANTED_BOOK_MAX_STACK_SIZE = 16;
 
 	public static final String MOD_ID = "enchanted-book-stack";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
