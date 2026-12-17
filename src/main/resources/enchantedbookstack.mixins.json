@@ -6,7 +6,7 @@
 	"mixins": [
 		"AnvilMenuMixin",
 		"ItemStackMixin",
-		"BundleContentsMixin"
+		"ItemStackTemplateMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
